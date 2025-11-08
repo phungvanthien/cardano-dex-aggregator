@@ -1,13 +1,13 @@
-# Dexonic Dex Aggregator - The Future of DeFi Trading
+# Dexonic Dex Aggregator - Cardano DEX Aggregator
 
-A decentralized exchange aggregator on the Aptos blockchain that provides lightning-fast swaps with the best rates across multiple DEXs.
+A decentralized exchange aggregator on the Cardano blockchain that provides lightning-fast swaps with the best rates across multiple DEXs, powered by Minswap and other leading Cardano DEXs.
 
 ## 🚀 Quick Start
 
 ### Prerequisites
 - Node.js 18+ 
 - pnpm (recommended) or npm
-- Petra Wallet extension for browser
+- Lace Wallet extension for browser (Cardano wallet)
 
 ### Installation & Setup
 
@@ -31,7 +31,6 @@ Navigate to [http://localhost:3000](http://localhost:3000)
 ```
 DexonicDexAggregator/
 ├── app/                    # Next.js app directory
-│   ├── api/               # API routes
 │   ├── swap/              # Swap interface
 │   ├── chat/              # Chat feature
 │   └── profile/           # User profile
@@ -39,46 +38,44 @@ DexonicDexAggregator/
 │   ├── swap/             # Swap-related components
 │   ├── auth/             # Authentication components
 │   └── ui/               # UI components
-├── aptos-multiswap-aggregator-v3/  # Smart contracts
 └── lib/                  # Utility functions
 ```
 
-## 🔧 Smart Contract Deployment
+## 🎯 Project Overview
 
-The smart contracts have been deployed to Aptos mainnet:
-
-- **Aggregator Contract**: `0xe92e80d3819badc3c8881b1eaafc43f2563bac722b0183068ffa90af27917bd8::multiswap_aggregator_v2`
-
-See `deploy.md` for detailed deployment information.
+This is a frontend-only DEX aggregator interface with mock data. The project provides a beautiful UI for comparing swap rates across multiple DEXs without requiring backend services or smart contract connections.
 
 ## 🎯 Features
 
 ### Core Features
-- **Multi-DEX Aggregation**: Get the best rates across multiple DEXs
-- **Cross-Address Swaps**: Swap tokens to different addresses
-- **Real-time Quotes**: Instant price quotes and route optimization
-- **MEV Protection**: Built-in protection against MEV attacks
+- **Multi-DEX Aggregation**: Compare rates across Minswap, SundaeSwap, WingRiders, and more
+- **Minswap Integration**: Priority routing through Minswap for best rates
+- **Lace Wallet Support**: Native Cardano wallet integration via CIP-30
+- **Mock Swap Simulation**: Demo swap functionality with simulated results
+- **Real-time Quotes**: Instant mock price quotes (ready for Minswap API integration)
 - **Mobile Responsive**: Optimized for all device sizes
 
 ### Supported Tokens
-- **APT** (Aptos Coin)
-- **USDC** (USD Coin)
-- **USDT** (Tether USD)
-- **WETH** (Wrapped ETH)
+- **ADA** (Cardano)
+- **USDC** (USD Coin on Cardano)
+- **USDT** (Tether USD on Cardano)
+- **MIN** (Minswap Token)
+- **WMT** (World Mobile Token)
+- **SUNDAE** (SundaeSwap Token)
 
-### DEX Integration
-- **Liquidswap**: `0x190d44266241744264b964a37b8f09863167a12d3e70cda39376cfb4e3561e12`
-- **Econia**: `0xc0deb00c405f84c85dc13442e305df75d9b58c5481e6824349a528b0b78d4bb5`
+### Supported DEXs (Cardano)
+- **Minswap** - Leading Cardano DEX with best liquidity
+- **SundaeSwap** - Popular Cardano DEX
+- **WingRiders** - Cardano DEX with AMM pools
+- **MuesliSwap** - Order book and AMM hybrid DEX
+- **VyFinance** - Cardano DeFi platform
+
+*Note: All quotes are generated using mock data for demonstration purposes. In production, quotes will be fetched from Minswap API and other Cardano DEX APIs.*
 
 ## 🧪 Testing Features
 
-### 1. Wallet Connection
-- Install Petra Wallet extension
-- Click "Connect Petra Wallet" button
-- Approve the connection
-
-### 2. Token Swapping
-1. **Select Input Token**: Choose APT or any supported token
+### 1. Token Swapping
+1. **Select Input Token**: Choose ADA or any supported Cardano token
 2. **Enter Amount**: Input the amount you want to swap
 3. **Select Output Token**: Choose your desired output token
 4. **Review Quote**: Check the swap details and price impact
@@ -94,40 +91,26 @@ See `deploy.md` for detailed deployment information.
 - **Transaction Deadline**: Set custom deadline (default: 20 minutes)
 - **MEV Protection**: Toggle on/off for MEV protection
 
-## 🔌 API Endpoints
+## 📝 Mock Data & Future Integration
 
-### Simulate Swap
-```bash
-POST /api/simulate-swap
-Content-Type: application/json
+This project currently uses mock data for all swap quotes and balances. The UI is ready for integration with:
+- **Minswap API**: For real-time quotes and swap execution
+- **Blockfrost API**: For Cardano blockchain data and balance queries
+- **CIP-30 Wallets**: Lace wallet integration is implemented and ready for transactions
 
-{
-  "inputToken": "0x1::aptos_coin::AptosCoin",
-  "outputToken": "<output_token_address>",
-  "inputAmount": "10000000"
-}
-```
-
-Response:
-```json
-{
-  "outputAmount": "9066108",
-  "dexId": 1,
-  "priceImpact": "1000",
-  "fee": "30",
-  "hops": 1,
-  "route": ["0xe92e80d3819badc3c8881b1eaafc43f2563bac722b0183068ffa90af27917bd8"]
-}
-```
+*Note: Transaction execution requires proper Cardano transaction building using libraries like Lucid or @cardano-foundation packages.*
 
 ## 🛠️ Development
 
 ### Environment Variables
-Create a `.env.local` file:
+For production deployment, you may need:
 ```env
-NEXT_PUBLIC_APTOS_NODE_URL=https://fullnode.mainnet.aptoslabs.com
-NEXT_PUBLIC_AGGREGATOR_ADDRESS=0xe92e80d3819badc3c8881b1eaafc43f2563bac722b0183068ffa90af27917bd8
+NEXT_PUBLIC_BLOCKFROST_URL=https://cardano-mainnet.blockfrost.io/api/v0
+NEXT_PUBLIC_BLOCKFROST_API_KEY=your_blockfrost_api_key
+NEXT_PUBLIC_MINSWAP_API_URL=https://api.minswap.org
 ```
+
+*Currently, the project runs with mock data and doesn't require these variables.*
 
 ### Available Scripts
 ```bash
@@ -138,22 +121,18 @@ pnpm start            # Start production server
 pnpm lint             # Run ESLint
 pnpm type-check       # Run TypeScript checks
 
-# Smart Contract
-cd aptos-multiswap-aggregator-v3
-aptos move compile    # Compile contracts
-aptos move test       # Run tests
-aptos move publish    # Deploy contracts
 ```
 
-### Smart Contract Development
+### Frontend Development
 ```bash
-cd aptos-multiswap-aggregator-v3
+# Run development server
+pnpm dev
 
-# Compile with specific address
-aptos move compile --package-dir . --named-addresses aggregator=0xe92e80d3819badc3c8881b1eaafc43f2563bac722b0183068ffa90af27917bd8
+# Build for production
+pnpm build
 
-# Deploy to mainnet
-aptos move publish --profile mainnet --package-dir . --named-addresses aggregator=0xe92e80d3819badc3c8881b1eaafc43f2563bac722b0183068ffa90af27917bd8
+# Start production server
+pnpm start
 ```
 
 ## 📱 Mobile Features
@@ -214,11 +193,16 @@ pnpm build
 vercel --prod
 ```
 
-### Smart Contract Deployment
-See `DEPLOYMENT.md` for detailed deployment instructions.
 
 ---
 
 **Happy Swapping! 🚀**
 
-*Built with ❤️ on Aptos Blockchain*
+*Built with ❤️ on Cardano Blockchain*
+
+## 🔗 Resources
+
+- [Minswap Documentation](https://docs.minswap.org/)
+- [Cardano CIP-30 Standard](https://cips.cardano.org/cip/CIP-0030)
+- [Lace Wallet](https://www.lace.io/)
+- [Blockfrost API](https://blockfrost.io/)

@@ -34,10 +34,9 @@ import { LampContainer } from "@/components/ui/lamp"
 import { motion } from "motion/react"
 import { LoginModal } from "@/components/auth/login-modal"
 import { SignupModal } from "@/components/auth/signup-modal"
-import { WalletSelector } from "@/components/wallet/wallet-selector"
 import Link from "next/link"
 import { ChatButton } from "@/components/chat/chat-button"
-import { usePetra } from "@/components/wallet/petra-context"
+import { CardanoWalletSelector } from "@/components/wallet/cardano-wallet-selector"
 
 interface LandingPageUser {
   id: string
@@ -47,8 +46,8 @@ interface LandingPageUser {
 }
 
 export default function LandingPage() {
-  const { connected, address } = usePetra()
   const [isMenuOpen, setIsMenuOpen] = useState(false)
+  // Note: Wallet connection status is handled by CardanoWalletProvider in layout
   const [scrollY, setScrollY] = useState(0)
   const [user, setUser] = useState<LandingPageUser | null>(null)
   const [isLoading, setIsLoading] = useState(false)
@@ -122,12 +121,12 @@ export default function LandingPage() {
     {
       icon: <Shield className="w-8 h-8" />,
       title: "Secure & Trustless",
-      description: "Built on Aptos blockchain with audited smart contracts for maximum security",
+      description: "Built on Cardano blockchain with Minswap integration for maximum security and best rates",
     },
     {
       icon: <TrendingUp className="w-8 h-8" />,
       title: "Best Rates",
-      description: "Always get the best prices by comparing rates across Liquidswap and Econia",
+      description: "Always get the best prices by comparing rates across Minswap, SundaeSwap, and other Cardano DEXs",
     },
     {
       icon: <DollarSign className="w-8 h-8" />,
@@ -144,12 +143,12 @@ export default function LandingPage() {
     },
     {
       title: "Secure & Trustless",
-      description: "Built on Aptos blockchain with audited smart contracts for maximum security. Your funds are always under your control.",
+      description: "Built on Cardano blockchain with Minswap and leading DEX integration. Your funds are always under your control.",
       link: "#",
     },
     {
       title: "Best Rates",
-      description: "Always get the best prices by comparing rates across Liquidswap and Econia. Our aggregation engine finds optimal trading paths.",
+      description: "Always get the best prices by comparing rates across Minswap, SundaeSwap, WingRiders, and other Cardano DEXs. Our aggregation engine finds optimal trading paths.",
       link: "#",
     },
     {
@@ -171,7 +170,7 @@ export default function LandingPage() {
       name: "Alex Chen",
       role: "Founder & CEO",
       image: "/placeholder.svg?height=120&width=120",
-      description: "Former Aptos Labs engineer with 8+ years in DeFi",
+      description: "Former Cardano developer with 8+ years in DeFi",
     },
     {
       name: "Sarah Kim",
@@ -190,24 +189,24 @@ export default function LandingPage() {
   const testimonials = [
     {
       quote:
-        "AptosSwap has completely transformed my trading experience. The lightning-fast execution and best rates across multiple DEXs have saved me thousands in fees. It's like having a professional trading desk in my pocket.",
+        "Dexonic Aggregator has completely transformed my trading experience on Cardano. The best rates from Minswap and other DEXs have saved me thousands in fees. It's like having a professional trading desk in my pocket.",
       name: "Sarah Chen",
       title: "Professional Trader",
     },
     {
       quote:
-        "As someone new to DeFi, I was worried about complexity and security. AptosSwap made it incredibly simple while maintaining enterprise-grade security. The UI is intuitive and the support team is amazing.",
+        "As someone new to Cardano DeFi, I was worried about complexity and security. Dexonic Aggregator made it incredibly simple while maintaining enterprise-grade security. The UI is intuitive and the support team is amazing.",
       name: "Michael Rodriguez",
       title: "DeFi Newcomer",
     },
     {
-      quote: "The best rates I've found across any DEX aggregator. The Aptos blockchain speed combined with their smart routing algorithm gives me an edge in every trade.",
+      quote: "The best rates I've found across any Cardano DEX aggregator. Minswap integration combined with smart routing gives me an edge in every trade.",
       name: "David Kim",
       title: "Crypto Investor",
     },
     {
       quote:
-        "I've been trading on multiple platforms for years, but AptosSwap's execution speed and liquidity aggregation is unmatched. The fact that it's built on Aptos gives me confidence in its scalability and security.",
+        "I've been trading on multiple Cardano platforms for years, but Dexonic Aggregator's liquidity aggregation from Minswap and other DEXs is unmatched. Built on Cardano for security and reliability.",
       name: "Lisa Thompson",
       title: "Institutional Trader",
     },
@@ -283,9 +282,7 @@ export default function LandingPage() {
                 </div>
               )}
 
-              {/* Petra Wallet */}
-              <WalletSelector size="sm" />
-
+              <CardanoWalletSelector />
               <Button
                 onClick={scrollToSwap}
                 className="bg-gradient-to-r from-yellow-500 to-yellow-600 hover:from-yellow-600 hover:to-yellow-700 text-black font-semibold px-6 py-2 rounded-lg transition-all duration-300"
@@ -354,9 +351,6 @@ export default function LandingPage() {
                 </div>
               )}
 
-              {/* Mobile Petra Wallet */}
-              <WalletSelector className="w-full" />
-
               <Button
                 onClick={scrollToSwap}
                 className="w-full bg-gradient-to-r from-yellow-500 to-yellow-600 hover:from-yellow-600 hover:to-yellow-700 text-black font-semibold px-6 py-2 rounded-lg"
@@ -382,7 +376,7 @@ export default function LandingPage() {
           >
             <Badge className="mb-6 bg-yellow-500/20 text-yellow-400 border-yellow-500/30 hover:bg-yellow-500/30 transition-all duration-300">
               <Star className="w-4 h-4 mr-2" />
-              Now Live on Aptos Mainnet
+              Now Live on Cardano Mainnet
             </Badge>
 
             <h1 className="text-6xl md:text-8xl font-bold bg-gradient-to-r from-white via-yellow-200 to-yellow-400 bg-clip-text text-transparent mb-6 tracking-tight leading-tight">
@@ -395,7 +389,7 @@ export default function LandingPage() {
 
             <div className="mb-8 max-w-3xl mx-auto">
               <TextGenerateEffect
-                words="Experience lightning-fast swaps with the best rates across multiple DEXs on Aptos. Trade smarter, not harder."
+                words="Experience the best rates across multiple Cardano DEXs including Minswap. Trade smarter, not harder."
                 className="text-xl md:text-2xl text-white leading-relaxed"
                 duration={0.8}
               />
@@ -417,22 +411,6 @@ export default function LandingPage() {
               </Button>
             </div>
 
-            {/* Wallet Connection Status */}
-            {connected && address && (
-              <div className="max-w-md mx-auto mb-8">
-                <Card className="bg-green-500/10 backdrop-blur-md border border-green-500/20">
-                  <CardContent className="p-4">
-                    <div className="flex items-center justify-center space-x-2">
-                      <div className="w-3 h-3 bg-green-400 rounded-full animate-pulse"></div>
-                      <span className="text-green-400 font-medium">Petra Wallet Connected</span>
-                    </div>
-                    <p className="text-gray-400 text-sm mt-1">
-                      {address.slice(0, 10)}...{address.slice(-6)}
-                    </p>
-                  </CardContent>
-                </Card>
-              </div>
-            )}
           </div>
 
           {/* Scroll Indicator */}
@@ -750,7 +728,7 @@ export default function LandingPage() {
           >
             <h2 className="text-5xl font-bold text-white mb-6">Ready to Start Trading?</h2>
             <p className="text-xl text-gray-300 mb-8 max-w-2xl mx-auto">
-              Join thousands of traders who are already experiencing the future of DeFi on Aptos
+              Join thousands of traders who are already experiencing the future of DeFi on Cardano
             </p>
 
             <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-12">
@@ -815,8 +793,8 @@ export default function LandingPage() {
               {openFAQ === 1 && (
                 <div className="px-6 pb-6 animate-in slide-in-from-top-2 duration-300">
                   <p className="text-gray-300 leading-relaxed">
-                    Yes, Dexonic Dex Aggregator is built with security as a top priority. Our smart contracts are audited by leading security firms, 
-                    and we use industry-standard security practices. All transactions are executed on the Aptos blockchain, 
+                    Yes, Dexonic Dex Aggregator is built with security as a top priority. We integrate with Minswap and other audited Cardano DEXs, 
+                    and we use industry-standard security practices. All transactions are executed on the Cardano blockchain, 
                     which provides enterprise-grade security and reliability.
                   </p>
                 </div>
@@ -842,7 +820,7 @@ export default function LandingPage() {
               {openFAQ === 2 && (
                 <div className="px-6 pb-6 animate-in slide-in-from-top-2 duration-300">
                   <p className="text-gray-300 leading-relaxed">
-                    Dexonic Dex Aggregator aggregates liquidity from multiple DEXs including Liquidswap and Econia. Our advanced routing algorithm 
+                    Dexonic Dex Aggregator aggregates liquidity from multiple Cardano DEXs including Minswap, SundaeSwap, WingRiders, and more. Our advanced routing algorithm 
                     automatically finds the best trading path to ensure you get the most favorable rates and lowest fees. 
                     We compare prices across all available pools in real-time.
                   </p>
@@ -896,8 +874,7 @@ export default function LandingPage() {
               {openFAQ === 4 && (
                 <div className="px-6 pb-6 animate-in slide-in-from-top-2 duration-300">
                   <p className="text-gray-300 leading-relaxed">
-                    No account creation is required! Dexonic Dex Aggregator is a non-custodial platform, meaning you maintain full control 
-                    of your funds. Simply connect your Petra wallet and start trading immediately. Your private keys never leave your device.
+                    No account creation is required! Dexonic Dex Aggregator is a non-custodial platform. Start trading immediately with mock data for demonstration purposes.
                   </p>
                 </div>
               )}
@@ -922,7 +899,7 @@ export default function LandingPage() {
               {openFAQ === 5 && (
                 <div className="px-6 pb-6 animate-in slide-in-from-top-2 duration-300">
                   <p className="text-gray-300 leading-relaxed">
-                    Dexonic Dex Aggregator supports all major tokens on the Aptos blockchain, including APT, USDC, USDT, and hundreds of other tokens. 
+                    Dexonic Dex Aggregator supports all major tokens on the Cardano blockchain, including ADA, USDC, USDT, MIN, WMT, SUNDAE, and hundreds of other tokens. 
                     We continuously add new tokens as they become available. You can view the complete list of supported tokens 
                     in our token directory.
                   </p>
@@ -949,9 +926,9 @@ export default function LandingPage() {
               {openFAQ === 6 && (
                 <div className="px-6 pb-6 animate-in slide-in-from-top-2 duration-300">
                   <p className="text-gray-300 leading-relaxed">
-                    Thanks to Aptos's high-performance blockchain, transactions are typically confirmed within 1-2 seconds. 
-                    Our optimized smart contracts and efficient routing ensure that your trades execute quickly and reliably, 
-                    even during periods of high network activity.
+                    Cardano blockchain provides secure and reliable transaction confirmation. 
+                    Our integration with Minswap and efficient routing ensure that your trades execute at the best rates, 
+                    aggregating liquidity from multiple Cardano DEXs.
                   </p>
                 </div>
               )}
@@ -1044,7 +1021,7 @@ export default function LandingPage() {
             <div className="bg-gradient-to-r from-yellow-400 to-yellow-600 bg-clip-text text-transparent font-bold text-xl mb-4 md:mb-0">
               Dexonic Dex Aggregator
             </div>
-            <div className="text-gray-400 text-sm">© 2024 Dexonic Dex Aggregator. Built on Aptos blockchain.</div>
+            <div className="text-gray-400 text-sm">© 2024 Dexonic Dex Aggregator. Built on Cardano blockchain with Minswap.</div>
           </div>
         </div>
       </footer>

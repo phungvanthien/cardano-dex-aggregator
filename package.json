@@ -9,11 +9,7 @@
     "start": "next start"
   },
   "dependencies": {
-    "@animeswap.org/v1-sdk": "^1.2.2",
-    "@aries-markets/tssdk": "^0.0.1",
     "@hookform/resolvers": "^3.9.1",
-    "@manahippo/aptos-wallet-adapter": "^1.0.10",
-    "@pontem/liquidswap-sdk": "^0.7.3",
     "@radix-ui/react-accordion": "1.2.2",
     "@radix-ui/react-alert-dialog": "1.1.4",
     "@radix-ui/react-aspect-ratio": "1.1.1",
@@ -42,8 +38,6 @@
     "@radix-ui/react-toggle-group": "1.1.1",
     "@radix-ui/react-tooltip": "1.1.6",
     "@tabler/icons-react": "^3.34.0",
-    "@thalalabs/router-sdk": "^4.5.0",
-    "aptos": "^1.21.0",
     "autoprefixer": "^10.4.20",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
@@ -53,6 +47,7 @@
     "embla-carousel-react": "8.5.1",
     "input-otp": "1.4.1",
     "lodash.debounce": "^4.0.8",
+    "lucid-cardano": "^0.10.11",
     "lucide-react": "^0.454.0",
     "motion": "^12.23.0",
     "next": "15.2.4",
@@ -78,5 +73,6 @@
     "postcss": "^8.5",
     "tailwindcss": "^3.4.17",
     "typescript": "^5"
-  }
+  },
+  "packageManager": "pnpm@10.20.0+sha512.cf9998222162dd85864d0a8102e7892e7ba4ceadebbf5a31f9c2fce48dfce317a9c53b9f6464d1ef9042cba2e02ae02a9f7c143a2b438cd93c91840f0192b9dd"
 }

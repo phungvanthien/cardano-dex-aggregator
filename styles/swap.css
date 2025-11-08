@@ -130,11 +130,13 @@
 }
 
 .token-dropdown {
-  @apply absolute z-50 w-full transition-all duration-300;
-  background: rgba(0, 0, 0, 0.95);
+  @apply absolute w-full transition-all duration-300;
+  z-index: 9999 !important;
+  background: rgba(27, 31, 39, 0.98) !important;
   backdrop-filter: blur(20px);
   border: 2px solid var(--swap-border);
-  box-shadow: var(--swap-shadow-lg);
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.8), 0 10px 10px -5px rgba(0, 0, 0, 0.4);
+  position: absolute !important;
 }
 
 .token-option {
